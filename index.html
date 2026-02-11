@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine</title>
+
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3, #ffb199);
+        background-size: 400% 400%;
+        animation: gradientMove 12s ease infinite;
+        text-align: center;
+        height: 100vh;
+    }
+
+    @keyframes gradientMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+        margin-top: 140px;
+        font-size: 42px;
+        color: white;
+        text-shadow: 2px 2px 20px rgba(0,0,0,0.4);
+        padding: 0 20px;
+        z-index: 2;
+        position: relative;
+    }
+
+    .btn-container {
+        margin-top: 40px;
+        position: relative;
+        height: 150px;
+        z-index: 2;
+    }
+
+    button {
+        padding: 15px 35px;
+        font-size: 20px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        margin: 10px;
+        transition: 0.3s;
+    }
+
+    #yesBtn {
+        background-color: white;
+        color: #ff4d6d;
+        font-weight: bold;
+    }
+
+    #yesBtn:hover {
+        transform: scale(1.1);
+    }
+
+    #noBtn {
+        background-color: #333;
+        color: white;
+        position: absolute;
+    }
+
+    /* Hearts */
+    .heart {
+        position: absolute;
+        bottom: -30px;
+        font-size: 24px;
+        opacity: 0.8;
+        animation: floatUp linear forwards;
+        pointer-events: none;
+    }
+
+    @keyframes floatUp {
+        to {
+            transform: translateY(-120vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+</style>
+</head>
+
+<body>
+
+<h1>Alma Syifa Maulidina, would you be my valentine?</h1>
+
+<div class="btn-container">
+    <button id="yesBtn" onclick="sayYes()">Yes</button>
+    <button id="noBtn" onclick="moveButton()">No</button>
+</div>
+
+<!-- Hidden romantic music -->
+<iframe width="0" height="0" 
+src="https://www.youtube.com/embed/5qap5aO4i9A?autoplay=1&loop=1&playlist=5qap5aO4i9A"
+frameborder="0" allow="autoplay">
+</iframe>
+
+<script>
+
+function sayYes() {
+    document.body.innerHTML = `
+        <h1 style="color:white; margin-top:200px;">
+            You just made me the happiest person alive ❤️
+        </h1>
+    `;
+}
+
+// Keep button always inside screen
+function moveButton() {
+    const button = document.getElementById("noBtn");
+
+    const maxX = window.innerWidth - button.offsetWidth - 20;
+    const maxY = window.innerHeight - button.offsetHeight - 20;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+}
+
+// More aesthetic hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+
+    const hearts = ["❤️","💖","💘","💗","💕"];
+    heart.innerHTML = hearts[Math.floor(Math.random()*hearts.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 30 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 4 + 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 8000);
+}
+
+setInterval(createHeart, 150);
+
+</script>
+
+</body>
+</html>
